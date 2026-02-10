@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GODS TEAM</title>
+
+<style>
+body{
+  margin:0;
+  background:#050814;
+  font-family:Arial,Helvetica,sans-serif;
+  color:#fff;
+}
+.header{
+  text-align:center;
+  padding:14px;
+  font-size:22px;
+  color:#00ffcc;
+}
+.container{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  padding:16px;
+  max-width:520px;
+  margin:auto;
+}
+.icon{
+  width:100%;
+  min-height:64px;
+  border-radius:16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:bold;
+  letter-spacing:1px;
+  position:relative;
+  cursor:pointer;
+}
+#i1{background:linear-gradient(135deg,#00ffcc,#007f6a)}
+#i2{background:linear-gradient(135deg,#8f00ff,#3a0066)}
+#i3{background:linear-gradient(135deg,#ff003c,#7a001c)}
+.payment{
+  background:linear-gradient(135deg,#ffcc00,#ff8800);
+  color:#000;
+}
+.locked::after{
+  content:"🔒";
+  position:absolute;
+  right:14px;
+  font-size:16px;
+}
+
+/* POPUP */
+.popup{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  align-items:center;
+  justify-content:center;
+  z-index:20;
+}
+.box{
+  background:#0f1222;
+  padding:20px;
+  width:260px;
+  border-radius:14px;
+}
+input,button{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border:none;
+  border-radius:8px;
+  font-weight:bold;
+}
+
+/* PANEL */
+.panel{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#090b1f;
+  z-index:30;
+}
+.topbar{
+  padding:14px;
+  display:flex;
+  justify-content:space-between;
+  background:#050712;
+}
+.content{padding:16px}
+
+/* GODS PANEL */
+.video{
+  border-radius:14px;
+  overflow:hidden;
+  margin-bottom:16px;
+}
+.switch{
+  display:flex;
+  justify-content:space-between;
+  background:#14162b;
+  padding:12px;
+  border-radius:12px;
+  margin-bottom:10px;
+}
+.toggle{
+  width:46px;height:24px;
+  background:#444;border-radius:20px;
+  position:relative;cursor:pointer;
+}
+.toggle::after{
+  content:"";
+  width:20px;height:20px;
+  background:#fff;
+  position:absolute;
+  top:2px;left:2px;
+  border-radius:50%;
+  transition:.3s;
+}
+.toggle.active{background:#00ff99}
+.toggle.active::after{left:24px}
+
+.download{
+  margin-top:14px;
+  padding:14px;
+  border-radius:14px;
+  background:linear-gradient(135deg,#ffcc00,#ff8800);
+  color:#000;
+}
+.ffopen{
+  margin-top:10px;
+  padding:14px;
+  border-radius:14px;
+  background:linear-gradient(135deg,#ff004c,#7a001f);
+  color:#fff;
+}
+
+/* PAYMENT */
+.paybox{
+  padding:20px;
+  text-align:center;
+}
+.paybox img{
+  width:220px;
+  max-width:100%;
+  border-radius:12px;
+}
+.paynow{
+  background:linear-gradient(135deg,#00ff99,#00cc88);
+}
+.verify{
+  background:linear-gradient(135deg,#8f00ff,#4b0082);
+}
+.success{
+  margin-top:10px;
+  color:#00ff99;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">GODS TEAM</div>
+
+<div class="container">
+  <div class="icon locked" id="i1" onclick="lockedClick(1)">GODS PANEL</div>
+  <div class="icon locked" id="i2" onclick="lockedClick(2)">AI BOT</div>
+  <div class="icon locked" id="i3" onclick="lockedClick(3)">SETUP</div>
+  <div class="icon payment" onclick="openPayment()">PAYMENT</div>
+</div>
+
+<!-- KEY POPUP -->
+<div class="popup" id="keyPop">
+  <div class="box">
+    <b>ENTER KEY</b>
+    <input id="keyInput">
+    <button onclick="checkKey()">UNLOCK</button>
+  </div>
+</div>
+
+<!-- GODS PANEL -->
+<div class="panel" id="godsPanel">
+  <div class="topbar">
+    <b>GODS PANEL</b>
+    <span onclick="closeGods()">✖</span>
+  </div>
+  <div class="content">
+    <div class="video">
+      <iframe width="100%" height="220"
+        src="https://www.youtube.com/embed/KkCLETfAxWQ"
+        allowfullscreen></iframe>
+    </div>
+
+    <div class="switch"><span>Aim Mode</span><div class="toggle" onclick="toggle(this)"></div></div>
+    <div class="switch"><span>Fire + Scope</span><div class="toggle" onclick="toggle(this)"></div></div>
+    <div class="switch"><span>No Recoil</span><div class="toggle" onclick="toggle(this)"></div></div>
+
+    <button class="download"
+      onclick="window.location.href='https://labs.google/fx/tools/image-fx/unsupported-country'">
+      DOWNLOAD
+    </button>
+
+    <button class="ffopen" onclick="exitApp()">FF OPEN</button>
+  </div>
+</div>
+
+<!-- PAYMENT PANEL -->
+<div class="panel" id="paymentPanel">
+  <div class="topbar">
+    <b>PAYMENT</b>
+    <span onclick="closePayment()">✖</span>
+  </div>
+  <div class="paybox">
+    <img src="https://i.postimg.cc/sBGf40wx/Whats-App-Image-2026-01-10-at-12-17-50-PM.jpg">
+
+    <button class="paynow" onclick="payNow()">PAY ₹10</button>
+
+    <input id="payKey" placeholder="Enter Key After Payment">
+    <button class="verify" onclick="verifyPay()">VERIFY</button>
+
+    <div class="success" id="paySuccess"></div>
+  </div>
+</div>
+
+<script>
+const MASTER_KEY="7878SURAJ8989";
+let unlocked=false,clickedIcon=0;
+
+function lockedClick(n){
+  if(!unlocked){
+    clickedIcon=n;
+    keyPop.style.display="flex";
+  }else openIcon(n);
+}
+function checkKey(){
+  if(keyInput.value===MASTER_KEY){
+    unlocked=true;
+    keyPop.style.display="none";
+    ["i1","i2","i3"].forEach(i=>document.getElementById(i).classList.remove("locked"));
+    openIcon(clickedIcon);
+  }else alert("WRONG KEY");
+}
+function openIcon(n){
+  if(n===1) godsPanel.style.display="block";
+  if(n===2){alert("Password: Karan55");window.location.href="https://karanzeroday.netlify.app/";}
+  if(n===3) window.location.href="https://www.youtube.com/";
+}
+function toggle(el){el.classList.toggle("active")}
+function closeGods(){godsPanel.style.display="none"}
+
+function openPayment(){paymentPanel.style.display="block"}
+function closePayment(){paymentPanel.style.display="none"}
+
+/* ✅ FIXED UPI INTENT – PHONEPE SAFE */
+function payNow(){
+  const txnId = "GT" + Date.now();
+  const upiUrl =
+    "upi://pay" +
+    "?pa=7878622242@fam" +
+    "&pn=GODS%20TEAM" +
+    "&tn=Premium%20Access" +
+    "&tr=" + txnId +
+    "&am=10" +
+    "&cu=INR";
+
+  window.location.href = upiUrl;
+}
+
+function verifyPay(){
+  if(payKey.value===MASTER_KEY){
+    paySuccess.innerHTML="✅ PAYMENT VERIFIED";
+    unlocked=true;
+    ["i1","i2","i3"].forEach(i=>document.getElementById(i).classList.remove("locked"));
+  }else paySuccess.innerHTML="❌ INVALID KEY";
+}
+
+/* EXIT APP */
+function exitApp(){
+  if(navigator.app && navigator.app.exitApp){navigator.app.exitApp();return;}
+  if(window.Android && Android.closeApp){Android.closeApp();return;}
+  window.open('about:blank','_self');window.close();
+}
+</script>
+
+</body>
+</html>
